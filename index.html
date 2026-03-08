@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VendaForte IA — Seu Gerador de Scripts e Ferramentas de Vendas</title>
+<title>Objeção Zero IA — Scripts de Vendas Prontos, Gerados por IA em Segundos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --black: #0a0a0a;
     --white: #f2f2f2;
-    --cream: #e0e0e0;
-    --gold: #FF6B00;
-    --gold-light: #FF8C00;
-    --red: #FF3B30;
     --mid: #111111;
-    --border: rgba(255,107,0,0.22);
+    --orange: #FF6B00;
+    --orange-light: #FF8C00;
+    --yellow: #FFD600;
+    --red: #FF3B30;
+    --border: rgba(255,107,0,0.2);
+    --border-soft: rgba(255,255,255,0.07);
   }
 
   html { scroll-behavior: smooth; }
@@ -27,95 +28,92 @@
     color: var(--white);
     font-family: 'DM Sans', sans-serif;
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
-  /* NOISE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.4;
-  }
-
-  /* TYPOGRAPHY */
-  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; line-height: 0.95; }
-  .mono { font-family: 'DM Mono', monospace; }
-
-  /* LAYOUT */
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; line-height: 0.92; }
   .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  .wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  /* ─── HERO ─── */
+  /* URGENCY BAR */
+  .urgency-bar {
+    background: var(--orange);
+    color: #000;
+    text-align: center;
+    padding: 10px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .urgency-bar strong { font-weight: 700; }
+
+  /* HERO */
   .hero {
     min-height: 100vh;
     display: flex; flex-direction: column;
     justify-content: center;
-    padding: 80px 0 60px;
+    padding: 80px 0 70px;
     position: relative;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-soft);
+    overflow: hidden;
   }
-
   .hero::before {
     content: '';
-    position: absolute;
-    bottom: -100px; left: -150px;
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(255,107,0,0.1) 0%, transparent 70%);
+    position: absolute; top: -100px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,107,0,0.08) 0%, transparent 65%);
     pointer-events: none;
   }
-
   .hero::after {
     content: '';
-    position: absolute;
-    top: 0; right: -200px;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(255,107,0,0.1) 0%, transparent 70%);
+    position: absolute; bottom: -50px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,214,0,0.05) 0%, transparent 65%);
     pointer-events: none;
   }
 
   .tag {
     display: inline-block;
     font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.12em;
+    font-size: 11px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid var(--gold);
+    color: var(--orange);
+    border: 1px solid var(--orange);
     padding: 6px 14px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
-  .hero h1 {
-    font-size: clamp(68px, 10vw, 130px);
-    color: var(--white);
-    margin-bottom: 8px;
-  }
+  .hero h1 { font-size: clamp(72px, 11vw, 140px); color: var(--white); margin-bottom: 4px; }
+  .hero h1 .accent { color: var(--yellow); }
 
-  .hero h1 span { color: var(--gold); }
+  .hero-positioning {
+    font-size: clamp(14px, 1.8vw, 17px);
+    font-style: italic;
+    color: var(--orange);
+    margin: 20px 0 12px;
+    max-width: 640px;
+    line-height: 1.55;
+  }
 
   .hero .subtitle {
-    font-size: clamp(20px, 3vw, 28px);
+    font-size: clamp(17px, 2.3vw, 21px);
     font-weight: 300;
-    color: rgba(242,242,242,0.65);
-    max-width: 620px;
-    margin: 20px 0 48px;
-    line-height: 1.45;
+    color: rgba(242,242,242,0.7);
+    max-width: 640px;
+    margin: 0 0 40px;
+    line-height: 1.5;
   }
-
   .hero .subtitle strong { color: var(--white); font-weight: 600; }
 
-  .cta-block { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cta-block { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
   .btn-main {
     display: inline-block;
-    background: var(--gold);
-    color: var(--black);
+    background: var(--orange);
+    color: #000;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
+    font-size: 21px;
     letter-spacing: 0.08em;
     padding: 18px 44px;
     text-decoration: none;
@@ -123,318 +121,207 @@
     cursor: pointer;
     border: none;
   }
-  .btn-main:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-main:hover { background: var(--orange-light); transform: translateY(-2px); }
 
-  .hero-note { font-size: 13px; color: rgba(242,242,242,0.45); font-family: 'DM Mono', monospace; }
+  .hero-note { font-size: 13px; color: rgba(242,242,242,0.4); font-family: 'DM Mono', monospace; }
 
   /* MARQUEE */
   .marquee-wrap {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    overflow: hidden;
-    padding: 16px 0;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    overflow: hidden; padding: 14px 0;
     background: var(--mid);
   }
   .marquee-track {
-    display: flex; gap: 60px;
-    animation: marquee 22s linear infinite;
+    display: flex; gap: 56px;
+    animation: marquee 28s linear infinite;
     white-space: nowrap;
   }
-  .marquee-track span {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    flex-shrink: 0;
-  }
-  .marquee-track span.sep { color: rgba(212,168,67,0.3); }
+  .marquee-track span { font-family: 'Bebas Neue', sans-serif; font-size: 17px; color: var(--orange); letter-spacing: 0.1em; flex-shrink: 0; }
+  .marquee-track span.sep { color: rgba(255,107,0,0.25); }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  /* ─── PROBLEM ─── */
+  /* SECTIONS */
   .section { padding: 96px 0; }
-
   .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 36px;
     display: flex; align-items: center; gap: 12px;
   }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 80px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+  .section h2 { font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px; }
 
-  .section h2 { font-size: clamp(42px, 6vw, 80px); margin-bottom: 24px; }
-
-  .pain-list { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  /* PROBLEMA */
+  .pain-list { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
   .pain-item {
     display: flex; align-items: flex-start; gap: 20px;
-    padding: 24px;
-    border: 1px solid rgba(255,107,0,0.25);
-    background: rgba(255,107,0,0.05);
-    transition: border-color 0.2s;
-  }
-  .pain-item:hover { border-color: #cc3300; }
-  .pain-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    color: var(--gold);
-    line-height: 1;
-    min-width: 36px;
-  }
-  .pain-text { font-size: 16px; color: rgba(242,242,242,0.85); padding-top: 4px; }
-
-  /* ─── PRODUTO ─── */
-  .product-section { background: var(--mid); padding: 96px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 2px;
-    margin-top: 56px;
-    border: 1px solid var(--border);
-  }
-
-  .tool-card {
-    padding: 32px 28px;
-    border: 1px solid transparent;
-    background: var(--black);
+    padding: 22px 24px;
+    border: 1px solid rgba(255,107,0,0.18);
+    background: rgba(255,107,0,0.04);
     transition: border-color 0.2s, background 0.2s;
-    cursor: default;
   }
-  .tool-card:hover { border-color: var(--gold); background: rgba(212,168,67,0.04); }
+  .pain-item:hover { border-color: rgba(255,107,0,0.4); background: rgba(255,107,0,0.07); }
+  .pain-num { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--orange); line-height: 1; min-width: 38px; }
+  .pain-text { font-size: 16px; color: rgba(242,242,242,0.8); padding-top: 6px; }
 
-  .tool-icon { font-size: 28px; margin-bottom: 16px; display: block; }
-
-  .tool-card h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 0.05em;
-    color: var(--gold);
-    margin-bottom: 10px;
+  /* ENTREGÁVEIS */
+  .product-section { background: var(--mid); padding: 96px 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+  .deliverables-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 52px; }
+  .deliverable-card {
+    display: flex; align-items: flex-start; gap: 28px;
+    padding: 32px 28px; background: var(--black);
+    border: 1px solid transparent; border-left: 3px solid var(--orange);
+    transition: border-color 0.2s, background 0.2s;
   }
-  .tool-card p { font-size: 14px; color: rgba(242,242,242,0.65); line-height: 1.55; }
-
-  /* ─── DEMO ─── */
-  .demo-section { padding: 96px 0; }
-
-  .terminal {
-    background: #0d0d0d;
-    border: 1px solid var(--border);
-    margin-top: 48px;
-    overflow: hidden;
+  .deliverable-card:hover { border-color: var(--orange); background: rgba(255,107,0,0.03); }
+  .del-icon { font-size: 32px; flex-shrink: 0; margin-top: 2px; }
+  .del-content h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.04em; color: var(--yellow); margin-bottom: 8px; }
+  .del-content p { font-size: 15px; color: rgba(242,242,242,0.65); line-height: 1.6; }
+  .del-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange);
+    border: 1px solid var(--border); padding: 2px 8px; margin-top: 10px;
   }
-  .terminal-bar {
-    background: #111111;
-    padding: 12px 20px;
-    display: flex; align-items: center; gap: 8px;
-    border-bottom: 1px solid var(--border);
+
+  /* BÔNUS */
+  .bonus-section { padding: 96px 0; border-top: 1px solid var(--border-soft); }
+  .bonus-grid { display: flex; flex-direction: column; gap: 20px; margin-top: 52px; }
+  .bonus-card {
+    display: grid; grid-template-columns: auto 1fr; gap: 24px;
+    padding: 28px; border: 1px solid rgba(255,214,0,0.15);
+    background: rgba(255,214,0,0.03); position: relative; overflow: hidden;
   }
+  .bonus-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--yellow); }
+  .bonus-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: rgba(255,214,0,0.15); line-height: 1; min-width: 60px; }
+  .bonus-content h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.04em; color: var(--yellow); margin-bottom: 8px; }
+  .bonus-content p { font-size: 15px; color: rgba(242,242,242,0.7); line-height: 1.6; }
+  .bonus-objection {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(255,214,0,0.7); margin-top: 12px; padding: 4px 10px;
+    border: 1px solid rgba(255,214,0,0.2);
+  }
+
+  /* DEMO */
+  .demo-section { padding: 96px 0; background: var(--mid); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+  .terminal { background: #050505; border: 1px solid var(--border-soft); margin-top: 48px; overflow: hidden; }
+  .terminal-bar { background: #111; padding: 12px 20px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-soft); }
   .dot { width: 12px; height: 12px; border-radius: 50%; }
-  .dot.r { background: #c93a2d; }
-  .dot.y { background: #d4a843; }
-  .dot.g { background: #3dba6e; }
-  .terminal-title { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(242,242,242,0.4); margin-left: 8px; }
-
-  .terminal-body { padding: 32px; display: flex; flex-direction: column; gap: 28px; }
-
-  .msg { display: flex; gap: 16px; }
+  .dot.r { background: var(--red); } .dot.y { background: var(--yellow); } .dot.g { background: #30d158; }
+  .terminal-title { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(242,242,242,0.35); margin-left: 8px; }
+  .terminal-body { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+  .msg { display: flex; gap: 14px; }
   .msg.user { flex-direction: row-reverse; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; flex-shrink: 0; }
+  .avatar.ai { background: var(--orange); color: #000; font-size: 12px; }
+  .avatar.user-av { background: #222; color: var(--white); font-size: 14px; }
+  .bubble { max-width: 76%; padding: 16px 20px; font-size: 14px; line-height: 1.65; color: rgba(242,242,242,0.85); }
+  .bubble.ai { background: #111; border: 1px solid var(--border-soft); border-radius: 0 12px 12px 12px; }
+  .bubble.user { background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.25); border-radius: 12px 0 12px 12px; }
+  .bubble strong { color: var(--orange); }
+  .bubble .script-block { background: rgba(0,0,0,0.5); border-left: 3px solid var(--orange); padding: 14px 16px; margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 13px; color: rgba(242,242,242,0.9); line-height: 1.7; }
 
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; flex-shrink: 0;
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.05em;
-  }
-  .avatar.ai { background: var(--gold); color: #0a0a0a; }
-  .avatar.user-av { background: #1a1a1a; color: var(--white); font-size: 16px; }
-
-  .bubble {
-    max-width: 76%;
-    padding: 16px 20px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(242,242,242,0.85);
-  }
-  .bubble.ai { background: #161616; border: 1px solid var(--border); border-radius: 0 12px 12px 12px; }
-  .bubble.user { background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.3); border-radius: 12px 0 12px 12px; }
-
-  .bubble strong { color: var(--gold-light); }
-  .bubble .script-block {
-    background: rgba(0,0,0,0.35);
-    border-left: 3px solid var(--gold);
-    padding: 12px 16px;
-    margin-top: 12px;
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: rgba(242,242,242,0.9);
-    line-height: 1.7;
-  }
-
-  /* ─── PARA QUEM ─── */
-  .forwho { padding: 96px 0; border-top: 1px solid var(--border); }
-
-  .forwho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
+  /* PARA QUEM */
+  .forwho { padding: 96px 0; border-top: 1px solid var(--border-soft); }
+  .forwho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
   @media (max-width: 640px) { .forwho-grid { grid-template-columns: 1fr; } }
+  .forwho-col h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.04em; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-soft); }
+  .forwho-col.yes h3 { color: var(--orange); }
+  .forwho-col.no h3 { color: rgba(255,59,48,0.8); }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+  .check-list li { display: flex; gap: 12px; font-size: 15px; color: rgba(242,242,242,0.75); line-height: 1.5; }
+  .check-list li::before { flex-shrink: 0; margin-top: 2px; font-weight: 700; }
+  .forwho-col.yes .check-list li::before { content: '✓'; color: var(--orange); }
+  .forwho-col.no .check-list li::before { content: '✗'; color: var(--red); }
 
-  .forwho-col h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 0.05em;
-    margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .forwho-col.yes h3 { color: var(--gold); }
-  .forwho-col.no h3 { color: rgba(255,107,0,0.5); }
+  /* STACK DE VALOR */
+  .value-section { background: var(--mid); padding: 96px 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+  .value-table { width: 100%; border-collapse: collapse; margin-top: 48px; }
+  .value-table th { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,242,242,0.4); padding: 12px 16px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+  .value-table th:last-child { text-align: right; }
+  .value-table td { padding: 16px 16px; font-size: 15px; color: rgba(242,242,242,0.8); border-bottom: 1px solid var(--border-soft); }
+  .value-table td:last-child { text-align: right; font-family: 'DM Mono', monospace; color: rgba(242,242,242,0.45); }
+  .value-table tr:hover td { background: rgba(255,107,0,0.03); }
+  .value-table .total-row td { border-top: 2px solid var(--orange); border-bottom: none; padding-top: 20px; font-weight: 600; color: var(--white); }
+  .value-table .total-row td:last-child { color: var(--yellow); font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.05em; }
+  .value-conclusion { margin-top: 40px; padding: 28px; border: 1px solid rgba(255,214,0,0.2); background: rgba(255,214,0,0.03); }
+  .value-conclusion p { font-size: 16px; color: rgba(242,242,242,0.75); line-height: 1.7; }
+  .value-conclusion strong { color: var(--yellow); }
 
-  .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-  .check-list li { display: flex; gap: 12px; font-size: 15px; color: rgba(222,221,255,0.75); }
-  .check-list li::before { flex-shrink: 0; margin-top: 2px; }
-  .forwho-col.yes .check-list li::before { content: '✓'; color: var(--gold); font-weight: 700; }
-  .forwho-col.no .check-list li::before { content: '✗'; color: rgba(255,107,0,0.5); font-weight: 700; }
+  /* PREÇO */
+  .price-section { padding: 96px 0; text-align: center; border-top: 1px solid var(--border-soft); }
+  .price-box { max-width: 540px; margin: 48px auto 0; border: 1px solid var(--orange); padding: 48px 40px; position: relative; background: var(--mid); }
+  .price-badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--orange); color: #000; font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 0.1em; padding: 4px 24px; white-space: nowrap; }
+  .price-old { font-size: 15px; color: rgba(242,242,242,0.3); text-decoration: line-through; font-family: 'DM Mono', monospace; margin-bottom: 6px; }
+  .price-main { font-family: 'Bebas Neue', sans-serif; font-size: 96px; color: var(--orange); line-height: 1; letter-spacing: -0.02em; }
+  .price-main sup { font-size: 38px; vertical-align: top; margin-top: 18px; }
+  .price-main sub { font-size: 30px; }
+  .price-note { font-size: 12px; color: rgba(242,242,242,0.35); margin-top: 6px; font-family: 'DM Mono', monospace; }
+  .inclusions { margin: 32px 0; text-align: left; display: flex; flex-direction: column; gap: 11px; }
+  .inc-item { display: flex; gap: 12px; font-size: 15px; color: rgba(242,242,242,0.8); }
+  .inc-item::before { content: '→'; color: var(--orange); font-weight: 700; flex-shrink: 0; }
+  .inc-item.bonus-item { color: var(--yellow); }
+  .inc-item.bonus-item::before { content: '★'; color: var(--yellow); }
+  .price-divider { height: 1px; background: var(--border-soft); margin: 8px 0; }
+  .guarantee { margin-top: 24px; padding: 20px; border: 1px solid rgba(255,107,0,0.2); background: rgba(255,107,0,0.04); font-size: 14px; color: rgba(242,242,242,0.7); line-height: 1.6; text-align: left; }
+  .guarantee strong { color: var(--orange); font-size: 15px; display: block; margin-bottom: 6px; }
+  .scarcity-note { margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--yellow); letter-spacing: 0.06em; }
 
-  /* ─── PRICE ─── */
-  .price-section {
-    background: var(--mid);
-    padding: 96px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-  }
-
-  .price-box {
-    max-width: 520px;
-    margin: 48px auto 0;
-    border: 1px solid var(--gold);
-    padding: 48px 40px;
-    position: relative;
-  }
-
-  .price-badge {
-    position: absolute;
-    top: -16px; left: 50%; transform: translateX(-50%);
-    background: var(--gold);
-    color: var(--black);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 14px;
-    letter-spacing: 0.1em;
-    padding: 4px 20px;
-  }
-
-  .price-old {
-    font-size: 16px;
-    color: rgba(242,242,242,0.3);
-    text-decoration: line-through;
-    margin-bottom: 8px;
-    font-family: 'DM Mono', monospace;
-  }
-
-  .price-main {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 88px;
-    color: var(--gold);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-  .price-main sup { font-size: 36px; vertical-align: top; margin-top: 16px; }
-  .price-main sub { font-size: 28px; }
-
-  .price-note { font-size: 13px; color: rgba(242,242,242,0.4); margin-top: 8px; font-family: 'DM Mono', monospace; }
-
-  .inclusions { margin: 32px 0; text-align: left; display: flex; flex-direction: column; gap: 12px; }
-  .inc-item { display: flex; gap: 12px; font-size: 15px; }
-  .inc-item::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-  .guarantee {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    color: rgba(242,242,242,0.45);
-    font-family: 'DM Mono', monospace;
-  }
-
-  /* ─── FAQ ─── */
-  .faq-section { padding: 96px 0; }
+  /* FAQ */
+  .faq-section { padding: 96px 0; border-top: 1px solid var(--border-soft); }
   .faq-list { margin-top: 48px; display: flex; flex-direction: column; }
-
-  .faq-item {
-    border-bottom: 1px solid var(--border);
-    padding: 28px 0;
-    cursor: pointer;
-  }
-
-  .faq-q {
-    display: flex; justify-content: space-between; align-items: center; gap: 20px;
-    font-size: 17px;
-    font-weight: 500;
-    color: var(--white);
-    user-select: none;
-  }
-  .faq-q .arr { color: var(--gold); font-size: 20px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item { border-bottom: 1px solid var(--border-soft); padding: 26px 0; cursor: pointer; }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 17px; font-weight: 500; color: var(--white); user-select: none; }
+  .faq-q .arr { color: var(--orange); font-size: 22px; transition: transform 0.2s; flex-shrink: 0; }
   .faq-item.open .faq-q .arr { transform: rotate(45deg); }
-
-  .faq-a {
-    font-size: 15px;
-    color: rgba(242,242,242,0.65);
-    line-height: 1.7;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease, padding-top 0.25s;
-  }
+  .faq-a { font-size: 15px; color: rgba(242,242,242,0.65); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding-top 0.25s; }
   .faq-item.open .faq-a { max-height: 300px; padding-top: 16px; }
 
-  /* ─── FINAL CTA ─── */
-  .final-cta {
-    padding: 120px 0;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    background: radial-gradient(ellipse at 50% 100%, rgba(255,107,0,0.12) 0%, transparent 65%);
-  }
-  .final-cta h2 { font-size: clamp(50px, 8vw, 100px); margin-bottom: 24px; }
-  .final-cta p { font-size: 18px; color: rgba(242,242,242,0.65); margin-bottom: 48px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  /* FINAL CTA */
+  .final-cta { padding: 120px 0; text-align: center; border-top: 1px solid var(--border-soft); background: radial-gradient(ellipse at 50% 100%, rgba(255,107,0,0.08) 0%, transparent 65%); }
+  .final-cta h2 { font-size: clamp(50px, 8vw, 104px); margin-bottom: 24px; }
+  .final-cta p { font-size: 18px; color: rgba(242,242,242,0.6); margin-bottom: 48px; max-width: 520px; margin-left: auto; margin-right: auto; }
 
-  /* ─── FOOTER ─── */
-  footer {
-    padding: 32px 0;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: rgba(242,242,242,0.3);
-  }
+  footer { padding: 32px 0; border-top: 1px solid var(--border-soft); text-align: center; font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(242,242,242,0.25); }
 
   /* ANIMATIONS */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 768px) {
     .cta-block { flex-direction: column; align-items: flex-start; }
     .price-box { padding: 40px 24px; }
-    .price-main { font-size: 70px; }
+    .price-main { font-size: 76px; }
+    .deliverable-card { flex-direction: column; gap: 16px; }
+    .bonus-card { grid-template-columns: 1fr; }
+    .bonus-num { font-size: 36px; }
+    .value-table td, .value-table th { padding: 12px 8px; font-size: 13px; }
   }
 </style>
 </head>
 <body>
 
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  ⚡ LANÇAMENTO · Primeiras <strong>200 unidades</strong> por R$ 47 · Após isso, sobe para R$ 97 · <strong>Bônus exclusivos apenas neste período</strong>
+</div>
+
 <!-- HERO -->
 <section class="hero">
   <div class="container">
     <div class="tag">Ferramenta de IA para Empreendedores</div>
-    <h1 class="display">VENDA<br><span style="color:#FFD600">FORTE</span><br>IA</h1>
-    <p class="subtitle">
-      Gere <strong>scripts, roteiros e ferramentas de vendas</strong> sob medida para o seu negócio — em segundos. Sem teoria. Só prática.
+    <h1 class="display">OBJEÇÃO<br><span class="accent">ZERO</span><br>IA</h1>
+
+    <p class="hero-positioning">
+      "Enquanto seus concorrentes ainda improvisam no WhatsApp, você já chega na conversa com o roteiro certo, a resposta certa e a hora certa de fechar."
     </p>
+
+    <p class="subtitle">
+      <strong>Scripts de vendas prontos, personalizados para o seu negócio, gerados em segundos por uma IA</strong> — e comece a fechar mais clientes ainda hoje. Sem precisar saber nada sobre vendas ou tecnologia.
+    </p>
+
     <div class="cta-block">
-      <a href="#preco" class="btn-main">QUERO ACESSO AGORA</a>
-      <span class="hero-note">↓ Acesso imediato após pagamento</span>
+      <a href="#preco" class="btn-main">QUERO FECHAR MAIS — R$ 47</a>
+      <span class="hero-note">↓ Acesso imediato · Garantia de 7 dias</span>
     </div>
   </div>
 </section>
@@ -442,21 +329,21 @@
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
+    <span>VENDEDOR INCANSÁVEL</span><span class="sep">—</span>
+    <span>QUEBRA-OBJEÇÃO AUTOMÁTICO</span><span class="sep">—</span>
+    <span>ROTEIRO DE FECHAMENTO</span><span class="sep">—</span>
+    <span>QUALIFICADOR DE LEADS</span><span class="sep">—</span>
     <span>SCRIPTS DE ABORDAGEM</span><span class="sep">—</span>
-    <span>CONTORNO DE OBJEÇÕES</span><span class="sep">—</span>
-    <span>TÉCNICAS DE FECHAMENTO</span><span class="sep">—</span>
     <span>GATILHOS MENTAIS</span><span class="sep">—</span>
     <span>RAPPORT E CONEXÃO</span><span class="sep">—</span>
-    <span>QUALIFICAÇÃO DE LEADS</span><span class="sep">—</span>
-    <span>NEGOCIAÇÃO AVANÇADA</span><span class="sep">—</span>
     <span>STORYTELLING DE VENDAS</span><span class="sep">—</span>
+    <span>VENDEDOR INCANSÁVEL</span><span class="sep">—</span>
+    <span>QUEBRA-OBJEÇÃO AUTOMÁTICO</span><span class="sep">—</span>
+    <span>ROTEIRO DE FECHAMENTO</span><span class="sep">—</span>
+    <span>QUALIFICADOR DE LEADS</span><span class="sep">—</span>
     <span>SCRIPTS DE ABORDAGEM</span><span class="sep">—</span>
-    <span>CONTORNO DE OBJEÇÕES</span><span class="sep">—</span>
-    <span>TÉCNICAS DE FECHAMENTO</span><span class="sep">—</span>
     <span>GATILHOS MENTAIS</span><span class="sep">—</span>
     <span>RAPPORT E CONEXÃO</span><span class="sep">—</span>
-    <span>QUALIFICAÇÃO DE LEADS</span><span class="sep">—</span>
-    <span>NEGOCIAÇÃO AVANÇADA</span><span class="sep">—</span>
     <span>STORYTELLING DE VENDAS</span><span class="sep">—</span>
   </div>
 </div>
@@ -465,48 +352,114 @@
 <section class="section">
   <div class="container">
     <div class="section-label">O problema</div>
-    <h2 class="display fade-up">Você sabe que<br>precisa vender<br><span style="color:#FFD600">mais.</span></h2>
-    <p class="fade-up" style="color:rgba(242,242,242,0.65); max-width:580px; margin-top:16px;">Mas na hora de abordar, responder objeção ou fechar, bate o branco. Você imposta, improvisa, e perde negócios que eram seus.</p>
+    <h2 class="display fade-up">Você sabe que<br>precisa vender<br><span style="color:var(--yellow)">mais.</span></h2>
+    <p class="fade-up" style="color:rgba(242,242,242,0.6); max-width:580px; margin-top:16px;">Mas na hora de abordar, responder objeção ou fechar, bate o branco. Você improvisa — e perde negócios que já eram seus.</p>
 
     <div class="pain-list">
       <div class="pain-item fade-up">
         <div class="pain-num">01</div>
-        <div class="pain-text">Você aborda o cliente sem um roteiro claro — e ele some depois da primeira resposta.</div>
+        <div class="pain-text">Você aborda o cliente sem um roteiro claro — e ele some depois da primeira mensagem.</div>
       </div>
       <div class="pain-item fade-up">
         <div class="pain-num">02</div>
-        <div class="pain-text">O cliente diz "tá caro" ou "vou pensar" — e você não sabe o que falar.</div>
+        <div class="pain-text">O cliente diz "tá caro" ou "vou pensar" — e você trava sem saber o que responder.</div>
       </div>
       <div class="pain-item fade-up">
         <div class="pain-num">03</div>
-        <div class="pain-text">Você chega na hora de fechar e fica esperando o cliente decidir sozinho.</div>
+        <div class="pain-text">Você chega na hora de fechar e fica esperando o cliente decidir sozinho. Ele some.</div>
       </div>
       <div class="pain-item fade-up">
         <div class="pain-num">04</div>
-        <div class="pain-text">Gasta tempo com leads que nunca iriam comprar — porque não qualificou antes.</div>
+        <div class="pain-text">Gasta tempo e energia com leads que nunca iriam comprar — por falta de qualificação.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRODUTO -->
+<!-- ENTREGÁVEIS -->
 <section class="product-section">
   <div class="container">
-    <div class="section-label">O produto</div>
-    <h2 class="display fade-up">10 FERRAMENTAS<br>DE VENDAS<br><span style="color:var(--gold)">EM UMA.</span></h2>
-    <p class="fade-up" style="color:rgba(242,242,242,0.65); max-width:580px; margin-top:16px;">Descreva seu produto. O VendaForte IA gera a ferramenta certa para o momento certo do seu processo comercial.</p>
+    <div class="section-label">O que você recebe</div>
+    <h2 class="display fade-up">CADA COMPONENTE<br>ELIMINA UM<br><span style="color:var(--orange)">VAZIO.</span></h2>
+    <p class="fade-up" style="color:rgba(242,242,242,0.6); max-width:620px; margin-top:16px;">Do "não sei o que falar" ao "pode mandar o Pix". Cada entregável foi desenhado para destruir uma barreira específica entre você e a venda fechada.</p>
 
-    <div class="tools-grid">
-      <div class="tool-card fade-up"><span class="tool-icon">🎯</span><h3>Perfil de Cliente Ideal</h3><p>Gera seu ICP completo com dores, comportamentos e como abordá-lo.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">📢</span><h3>Scripts de Abordagem</h3><p>WhatsApp, LinkedIn, telefone, e-mail. Prontos para usar hoje.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">✅</span><h3>Qualificação de Leads</h3><p>Perguntas que filtram quem vai comprar de quem está só olhando.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">🤝</span><h3>Rapport e Conexão</h3><p>Técnicas de criação de vínculo rápido antes de fazer qualquer oferta.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">⚡</span><h3>Gatilhos Mentais</h3><p>Escassez, urgência, prova social e reciprocidade com frases prontas.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">📖</span><h3>Storytelling de Vendas</h3><p>Estrutura para contar histórias que convencem antes de qualquer argumento técnico.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">🛡️</span><h3>Contorno de Objeções</h3><p>"Tá caro", "vou pensar", "não é o momento" — resposta certa para cada uma.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">🤝</span><h3>Negociação Avançada</h3><p>Técnicas de ZOPA, concessão estratégica e fechamento cooperativo.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">🔒</span><h3>Técnicas de Fechamento</h3><p>5 perguntas que confirmam a venda. Porque fechar é uma pergunta, não um evento.</p></div>
-      <div class="tool-card fade-up"><span class="tool-icon">📊</span><h3>Funil Personalizado</h3><p>Etapas, metas de conversão e diagnóstico de onde seus leads estão travando.</p></div>
+    <div class="deliverables-grid">
+      <div class="deliverable-card fade-up">
+        <div class="del-icon">🤖</div>
+        <div class="del-content">
+          <h3>O Vendedor Incansável</h3>
+          <p>Seu assistente de vendas pessoal disponível 24 horas. Aprende o seu negócio e gera na hora o script certo para cada situação — seja para abordar um cliente frio, responder uma objeção ou empurrar para o fechamento. Não é um robô genérico. É como ter um vendedor sênior no bolso, pronto para trabalhar quando você precisar.</p>
+          <span class="del-tag">GPT Personalizado</span>
+        </div>
+      </div>
+      <div class="deliverable-card fade-up">
+        <div class="del-icon">💬</div>
+        <div class="del-content">
+          <h3>Roteiros de Abordagem Prontos</h3>
+          <p>Scripts completos de primeiro contato para WhatsApp, Instagram e presencial — adaptados ao seu produto, ao seu tom e ao seu cliente. Você cola, envia e espera a resposta.</p>
+          <span class="del-tag">Uso imediato</span>
+        </div>
+      </div>
+      <div class="deliverable-card fade-up">
+        <div class="del-icon">🛡️</div>
+        <div class="del-content">
+          <h3>Quebra-Objeção Automático</h3>
+          <p>Toda vez que um cliente disser "tá caro", "vou pensar", "não é o momento" — você digita a objeção e a IA entrega a resposta exata para virar o jogo. Sem travar, sem improvisar.</p>
+          <span class="del-tag">Resposta sob demanda</span>
+        </div>
+      </div>
+      <div class="deliverable-card fade-up">
+        <div class="del-icon">🔒</div>
+        <div class="del-content">
+          <h3>Roteiro de Fechamento Direto</h3>
+          <p>As perguntas e frases certas para usar no momento de fechar — testadas para reduzir o "vou ver depois" e aumentar o "pode mandar o Pix".</p>
+          <span class="del-tag">Alta conversão</span>
+        </div>
+      </div>
+      <div class="deliverable-card fade-up">
+        <div class="del-icon">🎯</div>
+        <div class="del-content">
+          <h3>Qualificador de Leads em Segundos</h3>
+          <p>Perguntas prontas para identificar se o cliente tem perfil de compra antes de você gastar tempo e energia com quem não vai comprar. Filtra os sérios dos curiosos.</p>
+          <span class="del-tag">Economia de tempo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus-section">
+  <div class="container">
+    <div class="section-label">Bônus estratégicos</div>
+    <h2 class="display fade-up">CADA BÔNUS<br>DESTRÓI UMA<br><span style="color:var(--yellow)">BARREIRA.</span></h2>
+    <p class="fade-up" style="color:rgba(242,242,242,0.6); max-width:600px; margin-top:16px;">Cada bônus existe por um motivo preciso — eliminar a desculpa que impede você de comprar, ativar e usar.</p>
+
+    <div class="bonus-grid">
+      <div class="bonus-card fade-up">
+        <div class="bonus-num">01</div>
+        <div class="bonus-content">
+          <h3>Guia de Primeiros Passos em 10 Minutos</h3>
+          <p>Um guia visual, passo a passo, que mostra exatamente como acessar e usar o GPT personalizado — mesmo que você nunca tenha aberto o ChatGPT na vida. Em 10 minutos você já está gerando seu primeiro script.</p>
+          <span class="bonus-objection">↳ Destrói: "Nunca usei ChatGPT, não sei por onde começar"</span>
+        </div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-num">02</div>
+        <div class="bonus-content">
+          <h3>Banco de Scripts para os 7 Segmentos que Mais Vendem</h3>
+          <p>Scripts pré-gerados e validados para varejo, serviços, alimentação, estética, construção, moda e saúde. Você já começa com exemplos do seu mercado e adapta em segundos.</p>
+          <span class="bonus-objection">↳ Destrói: "Meu negócio é diferente, isso não vai funcionar pra mim"</span>
+        </div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-num">03</div>
+        <div class="bonus-content">
+          <h3>Script de Reativação de Clientes Sumidos</h3>
+          <p>Um roteiro pronto para mandar para aquela lista de clientes que pararam de comprar. Um único cliente reativado já paga o investimento inteiro — e sobra troco.</p>
+          <span class="bonus-objection">↳ Destrói: "Não tenho clientes novos suficientes para testar agora"</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -515,53 +468,38 @@
 <section class="demo-section">
   <div class="container">
     <div class="section-label">Veja na prática</div>
-    <h2 class="display fade-up">ASSIM FUNCIONA<br><span style="color:var(--gold)">NA PRÁTICA.</span></h2>
-
+    <h2 class="display fade-up">ASSIM FUNCIONA<br><span style="color:var(--orange)">NA PRÁTICA.</span></h2>
     <div class="terminal fade-up">
       <div class="terminal-bar">
         <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-        <span class="terminal-title">VendaForte IA — Conversa ao vivo</span>
+        <span class="terminal-title">Objeção Zero IA — Conversa ao vivo</span>
       </div>
       <div class="terminal-body">
-
         <div class="msg user">
           <div class="avatar user-av">EU</div>
           <div class="bubble user">Vendo consultoria de gestão para pequenas empresas. Cliente falou que está caro. Como respondo?</div>
         </div>
-
         <div class="msg">
           <div class="avatar ai">VF</div>
           <div class="bubble ai">
-            Antes de responder ao "tá caro", preciso te lembrar: <strong>a primeira objeção quase sempre é falsa.</strong> Ela é um escudo, não a objeção real.<br><br>
-            Então, <strong>não responda o preço ainda.</strong> Use isso:
-            <div class="script-block">
-"Entendo, faz sentido você avaliar. Só pra eu entender melhor — além do investimento, tem mais alguma coisa que te trava em avançar?"<br><br>
-[Espere a resposta. Ouça o que vier.]<br><br>
-Se ele confirmar que é só o preço:<br>
-"Caro comparado com o quê? Me ajuda a entender o seu referencial — assim eu sei se consigo encaixar ou não."
-            </div>
+            Antes de responder ao "tá caro", lembra: <strong>a primeira objeção quase sempre é falsa.</strong> Ela é um escudo, não a objeção real.<br><br>
+            <strong>Não responda o preço ainda.</strong> Use isso:
+            <div class="script-block">"Entendo, faz sentido você avaliar. Só pra eu entender melhor — além do investimento, tem mais alguma coisa que te trava em avançar?"<br><br>[Espere. Ouça o que vier.]<br><br>Se confirmar que é só o preço:<br>"Caro comparado com o quê? Me ajuda a entender seu referencial — assim eu sei se consigo encaixar ou não."</div>
             Quer a versão para WhatsApp, reunião presencial ou ligação?
           </div>
         </div>
-
         <div class="msg user">
           <div class="avatar user-av">EU</div>
           <div class="bubble user">WhatsApp. Ele é dono de uma padaria.</div>
         </div>
-
         <div class="msg">
           <div class="avatar ai">VF</div>
           <div class="bubble ai">
-            Aqui vai o script para WhatsApp, com o perfil de padaria:
-            <div class="script-block">
-"[Nome], faz total sentido avaliar bem. Antes de eu te dar mais detalhes sobre o valor, posso te fazer uma pergunta rápida?<br><br>
-Além do investimento, tem alguma outra coisa que te faz pensar duas vezes antes de avançar?<br><br>
-Pergunto porque muitas vezes existe algo mais específico — e quero ter certeza que estou respondendo a coisa certa pra você. 🙂"
-            </div>
-            <strong>Tom:</strong> empático, sem pressão. Abre espaço para ele falar a objeção real.
+            Script para WhatsApp, adaptado para dono de padaria:
+            <div class="script-block">"[Nome], faz total sentido avaliar bem. Antes de eu te dar mais detalhes sobre o valor, posso te fazer uma pergunta rápida?<br><br>Além do investimento, tem alguma outra coisa que te faz pensar duas vezes antes de avançar?<br><br>Pergunto porque muitas vezes existe algo mais específico — e quero ter certeza que estou respondendo a coisa certa pra você. 🙂"</div>
+            <strong>Tom:</strong> empático, sem pressão. Abre espaço para ele revelar a objeção real.
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -571,8 +509,7 @@ Pergunto porque muitas vezes existe algo mais específico — e quero ter certez
 <section class="forwho">
   <div class="container">
     <div class="section-label">Para quem é</div>
-    <h2 class="display fade-up">PARA QUEM<br>É — E PARA<br>QUEM <span style="color:rgba(255,107,0,0.45)">NÃO É.</span></h2>
-
+    <h2 class="display fade-up">PARA QUEM<br>É — E PARA<br>QUEM <span style="color:var(--red)">NÃO É.</span></h2>
     <div class="forwho-grid">
       <div class="forwho-col yes fade-up">
         <h3>✓ É para você se...</h3>
@@ -583,17 +520,48 @@ Pergunto porque muitas vezes existe algo mais específico — e quero ter certez
           <li>Nunca teve treinamento formal de vendas</li>
           <li>Quer fechar mais sem forçar a barra</li>
           <li>Empreende sozinho ou tem time pequeno</li>
+          <li>Quer uma IA que entende o seu negócio</li>
         </ul>
       </div>
       <div class="forwho-col no fade-up">
         <h3>✗ Não é para você se...</h3>
         <ul class="check-list">
           <li>Quer um curso teórico com horas de vídeo</li>
-          <li>Busca resultado sem nenhum esforço</li>
+          <li>Busca resultado sem abrir nenhuma ferramenta</li>
           <li>Não tem produto ou serviço para vender</li>
-          <li>Não vai abrir o ChatGPT nem uma vez</li>
+          <li>Não vai usar o ChatGPT nem uma vez</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK DE VALOR -->
+<section class="value-section">
+  <div class="container">
+    <div class="section-label">Por que R$ 47 é uma decisão óbvia</div>
+    <h2 class="display fade-up">R$ 676 EM VALOR.<br><span style="color:var(--orange)">R$ 47</span> <span style="color:var(--yellow)">HOJE.</span></h2>
+
+    <table class="value-table fade-up">
+      <thead>
+        <tr><th>O que você recebe</th><th>Valor de mercado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🤖 O Vendedor Incansável (GPT Personalizado)</td><td>R$ 197</td></tr>
+        <tr><td>💬 Roteiros de Abordagem Prontos</td><td>R$ 97</td></tr>
+        <tr><td>🛡️ Quebra-Objeção Automático</td><td>R$ 97</td></tr>
+        <tr><td>🔒 Roteiro de Fechamento Direto</td><td>R$ 67</td></tr>
+        <tr><td>🎯 Qualificador de Leads em Segundos</td><td>R$ 47</td></tr>
+        <tr><td>★ Bônus 1 — Guia de Primeiros Passos</td><td>R$ 27</td></tr>
+        <tr><td>★ Bônus 2 — Banco de Scripts por Segmento</td><td>R$ 97</td></tr>
+        <tr><td>★ Bônus 3 — Script de Reativação</td><td>R$ 47</td></tr>
+        <tr class="total-row"><td>VALOR TOTAL PERCEBIDO</td><td>R$ 676</td></tr>
+      </tbody>
+    </table>
+
+    <div class="value-conclusion fade-up">
+      <p>Um vendedor freelancer cobra em média <strong>R$ 150 por hora</strong> para criar um script. Você precisaria de pelo menos 4 horas para ter o que esta ferramenta gera em segundos — <strong>R$ 600 por um único script, uma única vez.</strong><br><br>
+      Aqui você tem <strong>scripts ilimitados, para qualquer situação, para sempre.</strong> Cada venda perdida por não saber o que falar custa mais do que R$ 47. A única pergunta que faz sentido é: <strong>quanto você já perdeu por não ter isso antes?</strong></p>
     </div>
   </div>
 </section>
@@ -602,25 +570,29 @@ Pergunto porque muitas vezes existe algo mais específico — e quero ter certez
 <section class="price-section" id="preco">
   <div class="container">
     <div class="section-label" style="justify-content:center;">Investimento</div>
-    <h2 class="display fade-up">ACESSO<br><span style="color:var(--gold)">COMPLETO.</span></h2>
-
+    <h2 class="display fade-up">ACESSO<br><span style="color:var(--orange)">COMPLETO.</span></h2>
     <div class="price-box fade-up">
-      <div class="price-badge">LANÇAMENTO</div>
+      <div class="price-badge">⚡ LANÇAMENTO — VAGAS LIMITADAS</div>
       <div class="price-old">de R$ 97,00</div>
       <div class="price-main"><sup>R$</sup>47<sub>,00</sub></div>
-      <div class="price-note">pagamento único · acesso imediato</div>
-
+      <div class="price-note">pagamento único · acesso imediato · sem mensalidade</div>
       <div class="inclusions">
-        <div class="inc-item">Prompt mestre (GPT personalizado)</div>
-        <div class="inc-item">10 módulos de ferramentas de vendas</div>
-        <div class="inc-item">Scripts para WhatsApp, telefone e presencial</div>
-        <div class="inc-item">Guia de uso passo a passo</div>
-        <div class="inc-item">Bônus: 30 scripts por segmento</div>
+        <div class="inc-item">O Vendedor Incansável (GPT Personalizado)</div>
+        <div class="inc-item">Roteiros de Abordagem Prontos</div>
+        <div class="inc-item">Quebra-Objeção Automático</div>
+        <div class="inc-item">Roteiro de Fechamento Direto</div>
+        <div class="inc-item">Qualificador de Leads em Segundos</div>
+        <div class="price-divider"></div>
+        <div class="inc-item bonus-item">Bônus 1 — Guia de Primeiros Passos em 10 Min</div>
+        <div class="inc-item bonus-item">Bônus 2 — Banco de Scripts por Segmento</div>
+        <div class="inc-item bonus-item">Bônus 3 — Script de Reativação de Clientes</div>
       </div>
-
-      <a href="#" class="btn-main" style="width:100%; text-align:center; display:block;">COMPRAR AGORA — R$ 47</a>
-
-      <div class="guarantee">🔒 Garantia de 7 dias. Se não gostar, devolvemos 100%.</div>
+      <a href="#" class="btn-main" style="width:100%; text-align:center; display:block; margin-top:8px;">COMPRAR AGORA — R$ 47</a>
+      <div class="guarantee">
+        <strong>🔒 Garantia "Fecha ou Devolve"</strong>
+        Você tem 7 dias para usar a ferramenta, gerar seus scripts e testar nas suas vendas. Se achar que não valeu cada centavo dos R$ 47, é só pedir — devolvemos tudo, sem perguntas, sem burocracia. O risco é 100% nosso. O único risco real é continuar improvisando enquanto seus concorrentes usam IA.
+      </div>
+      <div class="scarcity-note">⚠ Oferta válida apenas para as primeiras 200 unidades. Bônus somem quando o lançamento fechar.</div>
     </div>
   </div>
 </section>
@@ -629,28 +601,31 @@ Pergunto porque muitas vezes existe algo mais específico — e quero ter certez
 <section class="faq-section">
   <div class="container">
     <div class="section-label">Dúvidas</div>
-    <h2 class="display fade-up">PERGUNTAS<br><span style="color:var(--gold)">FREQUENTES.</span></h2>
-
+    <h2 class="display fade-up">PERGUNTAS<br><span style="color:var(--orange)">FREQUENTES.</span></h2>
     <div class="faq-list">
       <div class="faq-item">
         <div class="faq-q">Preciso saber usar IA para funcionar? <span class="arr">+</span></div>
-        <div class="faq-a">Não. O guia de uso mostra exatamente como ativar e usar em menos de 5 minutos. Se você sabe digitar uma mensagem, sabe usar o VendaForte IA.</div>
+        <div class="faq-a">Não. O Bônus 1 — Guia de Primeiros Passos — mostra exatamente como ativar e usar em menos de 10 minutos. Se você sabe digitar uma mensagem no WhatsApp, sabe usar o Objeção Zero IA.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Funciona para qualquer segmento? <span class="arr">+</span></div>
-        <div class="faq-a">Sim. O VendaForte IA pede o contexto do seu negócio antes de gerar qualquer ferramenta. Os scripts e técnicas são adaptados para o seu produto, seu cliente e o seu momento.</div>
+        <div class="faq-a">Sim. O Objeção Zero IA pergunta sobre o seu negócio antes de gerar qualquer script. E o Bônus 2 já traz scripts pré-validados para 7 segmentos: varejo, serviços, alimentação, estética, construção, moda e saúde.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Precisa ter conta no ChatGPT? <span class="arr">+</span></div>
-        <div class="faq-a">Sim, você precisa de uma conta gratuita no ChatGPT (chat.openai.com). Não é necessário pagar o plano pago — a versão gratuita já funciona.</div>
+        <div class="faq-a">Sim, você precisa de uma conta gratuita em chat.openai.com. Não é necessário pagar o plano pago — a versão gratuita já funciona perfeitamente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">O preço de R$ 47 é para sempre? <span class="arr">+</span></div>
+        <div class="faq-a">Não. Este é o preço de lançamento para as primeiras 200 unidades. Após isso, passa para R$ 97 e os bônus deixam de ser incluídos. Quem comprar agora garante o menor preço e todos os bônus.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">O acesso expira? <span class="arr">+</span></div>
-        <div class="faq-a">Não. O pagamento é único e o acesso ao material é vitalício. Você recebe o arquivo e pode usar para sempre.</div>
+        <div class="faq-a">Não. Pagamento único, acesso vitalício. Sem mensalidade, sem renovação.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">E se eu não gostar? <span class="arr">+</span></div>
-        <div class="faq-a">Você tem 7 dias de garantia incondicional. Basta pedir o reembolso que devolvemos 100% do valor sem perguntas.</div>
+        <div class="faq-a">Garantia "Fecha ou Devolve": 7 dias para testar. Se não valeu, devolvemos 100% sem perguntas. O risco é inteiramente nosso.</div>
       </div>
     </div>
   </div>
@@ -659,26 +634,24 @@ Pergunto porque muitas vezes existe algo mais específico — e quero ter certez
 <!-- FINAL CTA -->
 <section class="final-cta">
   <div class="container">
-    <h2 class="display fade-up">PARE DE<br>IMPROVISAR.<br><span style="color:#FFD600">COMECE<br>A FECHAR.</span></h2>
-    <p class="fade-up">Cada venda perdida por falta de script é dinheiro que você deixou na mesa. Isso acaba hoje.</p>
+    <h2 class="display fade-up">PARE DE<br>IMPROVISAR.<br><span style="color:var(--yellow)">COMECE<br>A FECHAR.</span></h2>
+    <p class="fade-up">Cada venda perdida por falta de script é dinheiro deixado na mesa. Isso acaba hoje — por R$ 47, menos do que um jantar para dois.</p>
     <a href="#preco" class="btn-main fade-up">GARANTIR MEU ACESSO — R$ 47</a>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    VendaForte IA · Todos os direitos reservados · Produto digital com entrega imediata
+    Objeção Zero IA · Produto digital com entrega imediata · Garantia "Fecha ou Devolve" de 7 dias
   </div>
 </footer>
 
 <script>
-  // Fade-up on scroll
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // FAQ accordion
   document.querySelectorAll('.faq-item').forEach(item => {
     item.querySelector('.faq-q').addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
